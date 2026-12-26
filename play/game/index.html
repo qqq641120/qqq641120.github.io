@@ -9,10 +9,28 @@
     <meta name="theme-color" content="#12131c" />
     <link rel="icon" href="data:," />
     <title>Moonbun Orbs</title>
-    <script type="module" crossorigin src="./assets/index-DUfYKRPH.js"></script>
+    <!-- 開場載入畫面：程式下載完之前就看得到（慢網路要等好幾秒）。半秒內開好的就不會閃出來 -->
+    <style>
+      html { background: #0b0c1a; }
+      #boot {
+        position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 9999; pointer-events: none;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        background: radial-gradient(ellipse at 50% 0%, #2a2160 0%, #151633 45%, #0b0c1a 100%);
+        color: #fff; font: 700 26px Fredoka, system-ui, sans-serif; transition: opacity 0.2s;
+      }
+      #boot.off { opacity: 0; }
+      #boot span, #boot i { opacity: 0; animation: boot-in 0.3s 0.5s forwards; }
+      #boot i { display: block; width: 160px; height: 6px; margin-top: 18px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+      #boot i::after { content: ''; display: block; width: 40%; height: 100%; border-radius: 3px; background: #ffd34d; animation: boot-run 1.2s ease-in-out infinite alternate; }
+      @keyframes boot-in { to { opacity: 1; } }
+      @keyframes boot-run { from { transform: translateX(0); } to { transform: translateX(150%); } }
+      @media (prefers-reduced-motion: reduce) { #boot i::after { animation: none; } }
+    </style>
+    <script type="module" crossorigin src="./assets/index-C7pK3EUl.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CnbzQuVs.css">
   </head>
   <body>
     <div id="root"></div>
+    <div id="boot" role="progressbar" aria-label="Moonbun Orbs"><span>Moonbun Orbs</span><i></i></div>
   </body>
 </html>
